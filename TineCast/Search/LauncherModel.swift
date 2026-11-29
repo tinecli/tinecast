@@ -210,7 +210,7 @@ final class LauncherModel {
         guard query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             return [("Calculator", calculatorResults), ("Results", rankedResults), ("Files", fileResults.filter { !config.hiddenItems.contains($0.id) })]
         }
-        return config.compact ? [] : [("Recent", recents), ("Applications", apps.alphabetical.filter { !config.hiddenItems.contains($0.id) })]
+        return config.compact ? [] : [("Suggestions", recents), ("Applications", apps.alphabetical.filter { !config.hiddenItems.contains($0.id) })]
     }
 
     private func layOut(_ groups: [(title: String, items: [Item])]) {
