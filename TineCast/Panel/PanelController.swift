@@ -94,8 +94,16 @@ final class PanelController: NSObject, NSWindowDelegate, NSMenuDelegate {
         withAnimation(.launcher) { model.present() }
         // A non-activating panel can lose the first key request while another app activates.
         DispatchQueue.main.async { [panel] in
-            guard panel.isVisible, !panel.isKeyWindow else { return }
-            panel.makeKeyAndOrderFront(nil)
+            guard panel.isVisible else { return }
+
+            if !panel.isKeyWindow {
+                panel.makeKeyAndOrderFront(nil)
+            }
+
+            guard !(panel.firstResponder is NSTextView), let field = panel.contentView.flatMap(searchField) else { return }
+
+            MainThreadWatchdog.shared?.note("show: refocused search field, first responder was \(panel.firstResponder.map { String(describing: type(of: $0)) } ?? "nil")")
+            panel.makeFirstResponder(field)
         }
     }
 
@@ -350,4 +358,8 @@ final class PanelController: NSObject, NSWindowDelegate, NSMenuDelegate {
             panel.orderOut(nil)
         }
     }
+}
+
+private func searchField(in view: NSView) -> NSTextField? {
+    view as? NSTextField ?? view.subviews.lazy.compactMap(searchField).first
 }
