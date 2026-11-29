@@ -8,7 +8,7 @@
 
 A minimal, native launcher. No AI, no telemetry, no accounts.
 
-[Download](https://github.com/tinecli/tinecast/releases/latest) · [Install with Homebrew](#install) · Requires macOS 26 on Apple Silicon
+[Website](https://cast.tinecli.com) · [Download](https://github.com/tinecli/tinecast/releases/latest) · [Install with Homebrew](#install) · Requires macOS 26 on Apple Silicon
 
 </div>
 
